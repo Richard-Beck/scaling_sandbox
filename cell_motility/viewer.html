@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cell motility · Live simulation</title>
+<style>
+  :root {
+    font-family: system-ui, sans-serif;
+    color: #e6edf3;
+    background: #0d131b;
+    font-synthesis: none;
+    --surface: #141e2a;
+    --line: #2a3847;
+    --muted: #a4b3c2;
+    --accent: #70d7c6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  button, select, input { font: inherit; }
+  button, select {
+    color: inherit;
+    border: 1px solid #3c4c5e;
+    border-radius: 7px;
+    background: #1b2938;
+    min-height: 36px;
+    padding: 5px 12px;
+  }
+  button { cursor: pointer; }
+  button:hover, select:hover { background: #263949; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 2px solid #81ead5; outline-offset: 3px; }
+  main { width: min(1080px, 100%); margin: auto; padding: 30px 24px 22px; }
+  header { display: flex; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 20px; }
+  h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.1; margin: 0 0 7px; }
+  header p, .legend, footer, .panel-note { color: var(--muted); font-size: .86rem; margin: 0; }
+  .buttons, .tools, .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, 320px); gap: 18px; align-items: start; }
+  .panel { background: var(--surface); border-radius: 12px; border: 1px solid var(--line); min-width: 0; }
+  .simulation { padding: 12px; }
+  .stage {
+    position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 7px;
+    background: #0a121c; border: 1px solid #354759;
+  }
+  #domain { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+  .badge {
+    position: absolute; top: 11px; left: 11px; background: #0e1a27ed; border: 1px solid #34485b;
+    border-radius: 6px; padding: 4px 8px; font-size: .73rem; color: #bdccd9; pointer-events: none;
+  }
+  .legend { padding: 11px 1px 0; gap: 10px 18px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 21px; height: 3px; background: #67849f; border-radius: 10px; }
+  .gradient { width: 44px; height: 7px; background: linear-gradient(90deg,#1d5269,#50aa98,#f4e68e); }
+  .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; padding: 11px 0 1px; border-top: 1px solid var(--line); }
+  .readouts div { min-width: 0; padding-left: 2px; }
+  dt { font-size: .75rem; color: var(--muted); }
+  dd { margin: 4px 0 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  aside { padding: 15px 17px; }
+  h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 650; }
+  .panel-note { line-height: 1.4; }
+  fieldset { border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; margin: 17px 0 0; min-width: 0; }
+  fieldset legend { padding: 0 7px 0 0; font-size: .75rem; color: var(--muted); }
+  .knob { margin-bottom: 12px; }
+  .knob:last-child { margin-bottom: 0; }
+  .perturbation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; }
+  .perturbation .knob { flex: 1 1 160px; max-width: 230px; margin: 0; }
+  .perturbation .panel-note { flex-basis: 100%; }
+  .knob label { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: .85rem; }
+  output { color: #90eadb; font-size: .8rem; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; margin: 5px 0 0; cursor: pointer; accent-color: var(--accent); display: block; height: 18px; }
+  input[type="checkbox"] { accent-color: var(--accent); }
+  .presets { margin: 8px 0 11px; }
+  .presets button { min-height: 29px; padding: 3px 8px; font-size: .75rem; }
+  .tools { justify-content: space-between; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); font-size: .83rem; }
+  .tools label { display: inline-flex; gap: 5px; align-items: center; }
+  .tools select { min-height: 30px; padding: 3px 6px; }
+  #notice { color: #ffd68a; line-height: 1.35; font-size: .8rem; margin: 9px 0 0; }
+  #notice:empty { display: none; }
+  footer { margin-top: 14px; font-size: .78rem; line-height: 1.5; }
+  a { color: #9adee5; }
+  .kymographs { margin-top: 18px; padding: 15px; }
+  .kymograph-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+  .kymograph-grid figure { margin: 0; min-width: 0; }
+  .kymograph-grid figcaption { font-size: .85rem; margin: 0 0 6px; }
+  .kymograph-body { display: grid; grid-template-columns: 37px minmax(0, 1fr); gap: 5px; }
+  .time-axis, .angle-axis, .color-key { color: var(--muted); font-size: .72rem; display: flex; justify-content: space-between; }
+  .time-axis { flex-direction: column; align-items: end; text-align: right; }
+  .angle-axis { margin: 4px 0 0 42px; }
+  .color-key { margin-top: 8px; gap: 6px; align-items: center; }
+  .color-key i { height: 7px; flex: 1; border-radius: 3px; background: linear-gradient(90deg, #1d5269, #50aa98, #f4e68e); }
+  .color-key .area-key { background: linear-gradient(90deg, #4e8ddd, #1e2a36, #f6ab65); }
+  .heatmap { display: block; width: 100%; height: 180px; background: #0a121c; image-rendering: pixelated; }
+  @media (max-width: 720px) {
+    main { padding: 13px; }
+    header { align-items: start; flex-wrap: wrap; margin-bottom: 12px; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .kymograph-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Cell motility</h1>
+      <p>Live phase-field simulation</p>
+    </div>
+    <div class="buttons">
+      <label for="cell-mode">Boundary</label>
+      <select id="cell-mode">
+        <option value="moving" selected>Deformable</option>
+        <option value="fixed">Fixed circle</option>
+      </select>
+      <button type="button" id="toggle">Pause</button>
+      <button type="button" id="reset">Reset cell</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel simulation" aria-label="Simulation view">
+      <div class="stage">
+        <canvas id="domain" aria-label="A crawling cell and its centroid trail on a periodic square. Click the cell to add a local Rho pulse."></canvas>
+        <span class="badge">Periodic domain · 5 × 5</span>
+      </div>
+      <div class="legend">
+        <span><i class="swatch gradient" aria-hidden="true"></i> Active Rho GTPase</span>
+        <span><i class="swatch" aria-hidden="true"></i> Centroid trail</span>
+      </div>
+      <dl class="readouts">
+        <div><dt>Simulation time</dt><dd id="time">0.00</dd></div>
+        <div><dt>Cell area</dt><dd id="area">—</dd></div>
+        <div><dt>Cytosolic Rho</dt><dd id="pool">—</dd></div>
+      </dl>
+      <fieldset class="perturbation">
+        <legend>Polarity perturbation</legend>
+        <div class="knob">
+          <label for="pulse-strength">Stimulus intensity <output for="pulse-strength">0.65</output></label>
+          <input id="pulse-strength" type="range" min="0.10" max="1.25" step="0.05" value="0.65">
+        </div>
+        <label for="stimulus-size">Stimulus patch size
+          <select id="stimulus-size">
+            <option value="0.12">Small</option>
+            <option value="0.23" selected>Medium</option>
+            <option value="0.38">Large</option>
+          </select>
+        </label>
+        <button type="button" id="pulse-flank">Pulse random flank</button>
+        <p class="panel-note" id="stimulus-help">Click the cell to add active Rho at that spot.</p>
+      </fieldset>
+      <fieldset class="perturbation">
+        <legend>Rho noise field</legend>
+        <label><input type="checkbox" id="noise-enabled"> Enable noise</label>
+        <div class="knob">
+          <label for="noise-strength">Strength <output for="noise-strength">0.20</output></label>
+          <input id="noise-strength" type="range" min="0.01" max="0.60" step="0.01" value="0.20">
+        </div>
+        <label for="noise-scale">Patch size
+          <select id="noise-scale">
+            <option value="24">Fine</option>
+            <option value="12" selected>Medium</option>
+            <option value="6">Coarse</option>
+          </select>
+        </label>
+        <p class="panel-note">Applies a new pattern of local Rho increases and decreases every 0.1 simulation time units.</p>
+      </fieldset>
+    </section>
+
+    <aside class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">Model parameters</h2>
+      <p class="panel-note">Edits apply to the current cell. Reset starts a fresh cell with these settings.</p>
+      <fieldset id="migration-presets">
+        <legend>Migration presets</legend>
+        <div class="buttons presets">
+          <button type="button" data-preset="straight">Straight crawl</button>
+          <button type="button" data-preset="turning">Circular crawl</button>
+          <button type="button" data-preset="stationary">Stationary</button>
+        </div>
+      </fieldset>
+      <fieldset id="mechanics">
+        <legend>Mechanics</legend>
+        <div class="knob">
+          <label for="chi">Membrane tension χ <output for="chi">0.25</output></label>
+          <input id="chi" type="range" min="0.12" max="0.38" step="0.01" value="0.25" data-model>
+        </div>
+        <div class="knob">
+          <label for="contractility">Contractility ρ* <output for="contractility">0.40</output></label>
+          <input id="contractility" type="range" min="0.22" max="0.62" step="0.01" value="0.40" data-model>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Polarity</legend>
+        <div class="knob">
+          <label for="diffusion">Diffusion Pe⁻¹ <output for="diffusion">0.30</output></label>
+          <input id="diffusion" type="range" min="0.05" max="0.50" step="0.01" value="0.30" data-model>
+        </div>
+        <div class="knob">
+          <label for="rate">Reaction rate K <output for="rate">500</output></label>
+          <input id="rate" type="range" min="50" max="800" step="10" value="500" data-model>
+        </div>
+        <div class="knob">
+          <label for="binding">Reaction parameter m <output for="binding">0.50</output></label>
+          <input id="binding" type="range" min="0.25" max="0.80" step="0.01" value="0.50" data-model>
+        </div>
+        <div class="knob" id="moving-total">
+          <label for="total">Total GTPase C <output for="total">6.00</output></label>
+          <input id="total" type="range" min="3.50" max="9.00" step="0.01" value="6.00" data-model>
+        </div>
+      </fieldset>
+      <fieldset id="fixed-inventory" hidden>
+        <legend>Fixed circle</legend>
+        <div class="knob">
+          <label for="fixed-area">Cell area A <output for="fixed-area">3.14</output></label>
+          <input id="fixed-area" type="range" min="1.00" max="12.50" step="0.01" value="3.14">
+        </div>
+        <div class="knob">
+          <label for="fixed-density">Total GTPase per area C/A <output for="fixed-density">1.91</output></label>
+          <input id="fixed-density" type="range" min="0.10" max="5.00" step="0.01" value="1.91">
+        </div>
+        <p class="panel-note">Total GTPase C <span id="fixed-total">6.00</span>. Changing area starts a fresh disk.</p>
+      </fieldset>
+
+      <div class="tools">
+        <label for="pace">Speed
+          <select id="pace">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="trail" checked> Show trail</label>
+        <label><input type="checkbox" id="follow-cell"> Follow cell</label>
+      </div>
+      <p id="notice" role="status"></p>
+    </aside>
+  </div>
+  <section class="panel kymographs" aria-labelledby="boundary-title">
+    <h2 id="boundary-title">Boundary kymographs</h2>
+    <p class="panel-note">Last 20 simulation time units. Angles are measured from the cell center, clockwise from right.</p>
+    <div class="kymograph-grid">
+      <figure>
+        <figcaption>Active Rho GTPase at the boundary</figcaption>
+        <div class="kymograph-body">
+          <div class="time-axis"><span>−20</span><span>−10</span><span>Now</span></div>
+          <canvas class="heatmap" id="boundary-rho" aria-label="Active Rho by angle and time"></canvas>
+        </div>
+        <div class="angle-axis" aria-label="Boundary angle"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+        <div class="color-key"><span>0</span><i aria-hidden="true"></i><span>1.25+</span></div>
+      </figure>
+      <figure>
+        <figcaption>Local area change rate per radian</figcaption>
+        <div class="kymograph-body">
+          <div class="time-axis"><span>−20</span><span>−10</span><span>Now</span></div>
+          <canvas class="heatmap" id="boundary-area" aria-label="Local area gain and loss by angle and time, after subtracting cell translation"></canvas>
+        </div>
+        <div class="angle-axis" aria-label="Boundary angle"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+        <div class="color-key"><span>−0.5 Loss</span><i class="area-key" aria-hidden="true"></i><span>Gain +0.5</span></div>
+      </figure>
+    </div>
+    <p class="panel-note">Area change is measured relative to the moving center, so steady translation alone contributes no gain or loss.</p>
+  </section>
+  <footer>128 × 128 grid · ε = 0.16 · Dimensionless units · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5839343/">Camley et al. (2017)</a></footer>
+</main>
+
+<script id="solver" type="text/plain">
+"use strict";
+
+const N = 128;
+const SIDE = 5;
+const DX = SIDE / N;
+const DX2 = DX * DX;
+const EPSILON = 0.16;
+const COUNT = N * N;
+const NOISE_INTERVAL = 0.1;
+const BOUNDARY_BINS = 96;
+const BOUNDARY_INTERVAL = 0.15;
+const initial = { chi: 0.25, contractility: 0.4, diffusion: 0.3, rate: 500, binding: 0.5, total: 6 };
+const params = { ...initial };
+const previous = Int32Array.from({ length: N }, (_, i) => (i + N - 1) % N);
+const next = Int32Array.from({ length: N }, (_, i) => (i + 1) % N);
+const cos = Float64Array.from({ length: N }, (_, i) => Math.cos(2 * Math.PI * i / N));
+const sin = Float64Array.from({ length: N }, (_, i) => Math.sin(2 * Math.PI * i / N));
+let phi = new Float32Array(COUNT), phiNext = new Float32Array(COUNT);
+let rho = new Float32Array(COUNT), rhoNext = new Float32Array(COUNT);
+let time, area, active, pool, running = true, speed = 1, fault = "";
+let fixedCircle = false, heldStimulus = null;
+let fixedArea = 3.14, fixedDensity = 1.91;
+const STIMULUS_INTERVAL = 0.025;
+let requestedTime = 0, lastTick = 0;
+let centerX, centerY;
+let previousBoundary, nextBoundaryTime;
+let rng;
+const noise = { enabled: false, strength: 0.2, scale: 12 };
+const noiseSamples = new Float32Array(24 * 24);
+let nextNoiseTime;
+
+function normal() {
+  rng = (Math.imul(1664525, rng) + 1013904223) >>> 0;
+  const a = (rng + 1) / 4294967297;
+  rng = (Math.imul(1664525, rng) + 1013904223) >>> 0;
+  return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rng / 4294967296);
+}
+
+function reset() {
+  rng = 7;
+  time = 0;
+  heldStimulus = null;
+  previousBoundary = null;
+  nextBoundaryTime = 0;
+  nextNoiseTime = NOISE_INTERVAL;
+  area = 0;
+  active = 0;
+  fault = "";
+  requestedTime = 0;
+  // The diffuse radial interface adds the logistic profile's variance to radius squared.
+  const interfaceVariance = (Math.PI * EPSILON / 6) ** 2 / 3;
+  const circleRadius = fixedCircle ? Math.sqrt(fixedArea / Math.PI - interfaceVariance) : 1;
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      const radius = Math.hypot((x - N / 2) * DX, (y - N / 2) * DX);
+      phi[i] = 0.5 * (1 + Math.tanh(3 * (circleRadius - radius) / EPSILON));
+      const initialNoise = 0.2 * normal();
+      rho[i] = !fixedCircle && phi[i] >= 1e-4 ? Math.max(0, (x >= N / 2 ? 0.8 : 0) + initialNoise) : 0;
+      area += phi[i] * DX2;
+      active += phi[i] * rho[i] * DX2;
+    }
+  }
+  pool = (totalRho() - active) / area;
+}
+
+function totalRho() {
+  return fixedCircle ? fixedDensity * area : params.total;
+}
+
+function timeStepLimit() {
+  // The 9-point phase Laplacian, double well, diffusion and reaction are explicit.
+  const shape = params.chi * (4 / DX2 + 36 / (EPSILON * EPSILON));
+  return Math.min(0.0005, fixedCircle ? Infinity : 0.95 / shape, 0.12 * DX2 / params.diffusion,
+    0.4 / (params.rate * Math.max(1, (params.binding * pool) ** 2)));
+}
+
+function advance(dt) {
+  const tension = params.chi;
+  const contraction = params.contractility;
+  const phaseDiffusion = dt * tension / (6 * DX2);
+  const well = dt * tension * 36 / (EPSILON * EPSILON);
+  const diffusion = dt * params.diffusion / DX2;
+  const rate = dt * params.rate;
+  const target = params.binding * pool;
+  const cap = Math.max(2, 2 * target);
+  const halfInvDx = 0.5 / DX;
+  let areaSum = 0, activeSum = 0;
+
+  for (let y = 0; y < N; y++) {
+    const row = y * N, top = previous[y] * N, bottom = next[y] * N;
+    for (let x = 0; x < N; x++) {
+      const i = row + x;
+      const p = phi[i], r = rho[i];
+      const left = previous[x], right = next[x];
+      const l = row + left, e = row + right, u = top + x, d = bottom + x;
+      const pl = phi[l], pe = phi[e], pu = phi[u], pd = phi[d];
+      let pNew = p;
+      if (!fixedCircle) {
+        const edges = pl + pe + pu + pd;
+        const corners = phi[top + left] + phi[top + right] + phi[bottom + left] + phi[bottom + right];
+        const gx = pe - pl, gy = pd - pu;
+        phiNext[i] = Math.max(0, Math.min(1, p
+          + phaseDiffusion * (4 * edges + corners - 20 * p)
+          - well * p * (1 - p) * (1 - 2 * p)
+          + dt * (r - contraction) * halfInvDx * Math.sqrt(gx * gx + gy * gy)));
+        pNew = phiNext[i];
+        areaSum += pNew;
+      }
+      if (p <= 1e-10) {
+        rhoNext[i] = 0;
+        continue;
+      }
+
+      // Harmonic phase weights give equal and opposite fluxes across each face.
+      const flux = pe / (p + pe) * (rho[e] - r) + pl / (p + pl) * (rho[l] - r)
+        + pu / (p + pu) * (rho[u] - r) + pd / (p + pd) * (rho[d] - r);
+      const q = p * (r + 2 * diffusion * flux - rate * r * (r - 0.5) * (r - target));
+      rhoNext[i] = Math.max(0, Math.min(cap, q / Math.max(pNew, 1e-4)));
+      activeSum += pNew * rhoNext[i];
+    }
+  }
+
+  // Keep separate buffers so every stencil sees a consistent old state.
+  if (!fixedCircle) {
+    [phi, phiNext] = [phiNext, phi];
+    area = areaSum * DX2;
+  }
+  [rho, rhoNext] = [rhoNext, rho];
+  time += dt;
+  active = activeSum * DX2;
+  pool = (totalRho() - active) / area;
+  if (!Number.isFinite(pool)) fault = "Solver stopped because the state became non-finite.";
+  else if (area <= 4 * DX2) fault = "The cell collapsed. Reset to start a new cell.";
+  else if (pool < -1e-6) fault = "The cytosolic pool was depleted. Increase total GTPase to continue.";
+  if (fault) running = false;
+  if (!fault && noise.enabled && time + 1e-10 >= nextNoiseTime) {
+    applyNoiseField();
+    nextNoiseTime += NOISE_INTERVAL;
+  }
+  if (!fault && heldStimulus && time + 1e-10 >= heldStimulus.next) {
+    depositRho(heldStimulus.x, heldStimulus.y, heldStimulus.width,
+      4 * heldStimulus.strength * STIMULUS_INTERVAL);
+    heldStimulus.next += STIMULUS_INTERVAL;
+  }
+}
+
+function applyNoiseField() {
+  const { scale, strength } = noise;
+  for (let i = 0; i < scale * scale; i++) noiseSamples[i] = normal();
+  // Interpolate periodic samples on a randomly shifted coarse lattice.
+  const offsetX = N * Math.random(), offsetY = N * Math.random();
+  const cap = Math.max(2, 2 * params.binding * pool);
+  let uptake = 0, release = 0;
+  for (let y = 0; y < N; y++) {
+    const gy = (y + offsetY) * scale / N;
+    const row = Math.floor(gy) % scale;
+    const below = (row + 1) % scale;
+    const fy = gy % 1;
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      rhoNext[i] = 0;
+      if (phi[i] < 0.5) continue;
+      const gx = (x + offsetX) * scale / N;
+      const column = Math.floor(gx) % scale;
+      const right = (column + 1) % scale;
+      const fx = gx % 1;
+      const upper = (1 - fx) * noiseSamples[row * scale + column] + fx * noiseSamples[row * scale + right];
+      const lower = (1 - fx) * noiseSamples[below * scale + column] + fx * noiseSamples[below * scale + right];
+      const delta = strength * ((1 - fy) * upper + fy * lower);
+      rhoNext[i] = Math.max(-rho[i], Math.min(Math.max(0, cap - rho[i]), delta));
+      const massChange = phi[i] * rhoNext[i] * DX2;
+      if (massChange > 0) uptake += massChange;
+      else release -= massChange;
+    }
+  }
+
+  // Positive changes draw on the well-mixed pool, including newly released Rho.
+  const available = Math.max(0, totalRho() - active) + release;
+  const uptakeFraction = uptake ? Math.min(1, 0.99 * available / uptake) : 1;
+  active = 0;
+  for (let i = 0; i < COUNT; i++) {
+    const delta = rhoNext[i];
+    rho[i] = Math.max(0, rho[i] + (delta > 0 ? delta * uptakeFraction : delta));
+    active += phi[i] * rho[i] * DX2;
+  }
+  pool = (totalRho() - active) / area;
+}
+
+function periodicDelta(value) {
+  return value - SIDE * Math.round(value / SIDE);
+}
+
+function wrapPosition(value) {
+  return (value % SIDE + SIDE) % SIDE;
+}
+
+function randomFlank() {
+  let frontX = 0, frontY = 0;
+  for (let y = 0; y < N; y++) {
+    const dy = periodicDelta(y * DX - centerY);
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      const mass = phi[i] * rho[i];
+      frontX += mass * periodicDelta(x * DX - centerX);
+      frontY += mass * dy;
+    }
+  }
+  const magnitude = Math.hypot(frontX, frontY);
+  const angle = magnitude > 1e-4 ? Math.atan2(frontY, frontX) : Math.random() * 2 * Math.PI;
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const offset = Math.min(0.60, 0.65 * Math.sqrt(area / Math.PI));
+  return [
+    wrapPosition(centerX + 0.1 * Math.cos(angle) - side * offset * Math.sin(angle)),
+    wrapPosition(centerY + 0.1 * Math.sin(angle) + side * offset * Math.cos(angle)),
+  ];
+}
+
+function applyPulse(data, hold = false) {
+  if (fault) return;
+  const fromClick = Number.isFinite(data.x) && Number.isFinite(data.y);
+  const [x, y] = fromClick ? [wrapPosition(data.x), wrapPosition(data.y)] : randomFlank();
+  const i = (Math.round(y / DX) % N) * N + Math.round(x / DX) % N;
+  if (fromClick && phi[i] < 0.5) {
+    frame({ pulseNotice: "Click inside the cell to place a pulse." });
+    return;
+  }
+  const available = Math.max(0, totalRho() - active);
+  if (available <= 1e-6) {
+    frame({ pulseNotice: "The cytosolic pool is too small for a pulse." });
+    return;
+  }
+
+  const strength = Math.max(0.1, Math.min(1.25, data.strength));
+  const width = Number.isFinite(data.width) ? Math.max(0.12, Math.min(0.38, data.width)) : 0.23;
+  if (hold) heldStimulus = { x, y, width, strength, next: time + STIMULUS_INTERVAL };
+  if (depositRho(x, y, width, strength)) {
+    frame({ pulse: { x, y }, pulseNotice: hold ? "Stimulus on while held." : "Local Rho pulse applied." });
+  } else {
+    frame({ pulseNotice: "There is no room to add active Rho at that spot." });
+  }
+}
+
+function depositRho(x, y, width, strength) {
+  const available = Math.max(0, totalRho() - active);
+  if (available <= 1e-6) return false;
+  const cap = Math.max(2, 2 * params.binding * pool);
+  let demand = 0;
+  for (let row = 0; row < N; row++) {
+    const dy = periodicDelta(row * DX - y);
+    for (let column = 0; column < N; column++) {
+      const j = row * N + column;
+      const dx = periodicDelta(column * DX - x);
+      const radiusSquared = dx * dx + dy * dy;
+      const bump = phi[j] >= 0.5 && radiusSquared <= (3 * width) ** 2
+        ? strength * Math.exp(-radiusSquared / (2 * width * width)) : 0;
+      rhoNext[j] = Math.min(bump, Math.max(0, cap - rho[j]));
+      demand += rhoNext[j] * phi[j] * DX2;
+    }
+  }
+  if (demand <= 1e-8) return false;
+  // Transfer protein from the cytosolic pool into the active field.
+  const fraction = Math.min(1, 0.99 * available / demand);
+  active = 0;
+  for (let j = 0; j < COUNT; j++) {
+    rho[j] += fraction * rhoNext[j];
+    active += phi[j] * rho[j] * DX2;
+  }
+  pool = (totalRho() - active) / area;
+  return true;
+}
+
+function interpolate(field, x, y) {
+  const gx = wrapPosition(x) / DX, gy = wrapPosition(y) / DX;
+  const ix = Math.floor(gx) % N, iy = Math.floor(gy) % N;
+  const fx = gx % 1, fy = gy % 1;
+  const row = iy * N, below = next[iy] * N, right = next[ix];
+  const upper = field[row + ix] * (1 - fx) + field[row + right] * fx;
+  const lower = field[below + ix] * (1 - fx) + field[below + right] * fx;
+  return (1 - fy) * upper + fy * lower;
+}
+
+function sampleBoundary() {
+  const concentration = new Float32Array(BOUNDARY_BINS).fill(NaN);
+  const sectorArea = new Float32Array(BOUNDARY_BINS).fill(NaN);
+  const areaRate = new Float32Array(BOUNDARY_BINS).fill(NaN);
+  const step = DX / 2;
+  const elapsed = previousBoundary ? time - previousBoundary.time : 0;
+  if (interpolate(phi, centerX, centerY) >= 0.5) {
+    for (let bin = 0; bin < BOUNDARY_BINS; bin++) {
+      const angle = 2 * Math.PI * (bin + 0.5) / BOUNDARY_BINS;
+      const ux = Math.cos(angle), uy = Math.sin(angle);
+      let inside = interpolate(phi, centerX, centerY);
+      for (let radius = step; radius <= SIDE / 2; radius += step) {
+        const outside = interpolate(phi, centerX + radius * ux, centerY + radius * uy);
+        if (outside < 0.5) {
+          const edge = radius - step * (0.5 - outside) / (inside - outside);
+          concentration[bin] = interpolate(rho, centerX + edge * ux, centerY + edge * uy);
+          sectorArea[bin] = 0.5 * edge * edge;
+          if (elapsed > 0) areaRate[bin] = (sectorArea[bin] - previousBoundary.sectorArea[bin]) / elapsed;
+          break;
+        }
+        inside = outside;
+      }
+    }
+  }
+  previousBoundary = { time, sectorArea };
+  return { time, concentration, areaRate };
+}
+
+function frame(extra = {}) {
+  let cx = 0, sx = 0, cy = 0, sy = 0;
+  const phase = new Uint8Array(COUNT);
+  const polarity = new Uint8Array(COUNT);
+  for (let y = 0; y < N; y++) {
+    let row = 0;
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      const p = phi[i];
+      row += p;
+      cx += p * cos[x];
+      sx += p * sin[x];
+      phase[i] = Math.round(255 * p);
+      polarity[i] = Math.round(255 * Math.min(1, rho[i] / 1.25));
+    }
+    cy += row * cos[y];
+    sy += row * sin[y];
+  }
+  centerX = wrapPosition(Math.atan2(sx, cx) * SIDE / (2 * Math.PI));
+  centerY = wrapPosition(Math.atan2(sy, cy) * SIDE / (2 * Math.PI));
+  const buffers = [phase.buffer, polarity.buffer];
+  let boundary;
+  if (!fault && time + 1e-10 >= nextBoundaryTime) {
+    boundary = sampleBoundary();
+    nextBoundaryTime += BOUNDARY_INTERVAL;
+    buffers.push(boundary.concentration.buffer, boundary.areaRate.buffer);
+  }
+  postMessage({ time, area, active, pool, total: totalRho(), running, fault, phase, polarity, boundary,
+    x: centerX, y: centerY, n: N, side: SIDE, ...extra }, buffers);
+}
+
+function tick() {
+  const now = performance.now();
+  if (running) {
+    requestedTime = Math.min(0.12, requestedTime + Math.min(50, now - lastTick) * 0.001 * speed);
+    const end = now + 25;
+    while (running && performance.now() < end) {
+      const dt = timeStepLimit();
+      if (requestedTime < dt) break;
+      advance(dt);
+      requestedTime -= dt;
+    }
+    frame();
+  }
+  lastTick = now;
+  setTimeout(tick, running ? 8 : 60);
+}
+
+onmessage = ({ data }) => {
+  if (data.type === "parameter" || data.type === "preset") {
+    const requested = data.type === "preset" ? data.values : { [data.key]: data.value };
+    const values = {};
+    let clamped = false;
+    for (const [key, value] of Object.entries(requested)) {
+      if (!Object.hasOwn(params, key) || !Number.isFinite(value)) continue;
+      if (key === "total" && value < active) {
+        values[key] = Math.ceil(active * 100) / 100;
+        clamped = true;
+      } else {
+        values[key] = value;
+      }
+    }
+    Object.assign(params, values);
+    pool = (totalRho() - active) / area;
+    if (Object.hasOwn(values, "total") && pool >= 0 && fault.startsWith("The cytosolic pool")) fault = "";
+    frame({ values, clamped, id: data.id });
+  } else if (data.type === "pulse" && Number.isFinite(data.strength)) {
+    applyPulse(data);
+  } else if (data.type === "stimulus-start" && fixedCircle && Number.isFinite(data.strength)) {
+    applyPulse(data, true);
+  } else if (data.type === "stimulus-stop" && heldStimulus) {
+    heldStimulus = null;
+    frame({ pulseNotice: "Stimulus off." });
+  } else if (data.type === "fixed-area" && fixedCircle && Number.isFinite(data.value)) {
+    const requestedArea = Math.max(1, Math.min(12.5, data.value));
+    if (requestedArea === fixedArea) return;
+    fixedArea = requestedArea;
+    if (fault) running = true;
+    reset();
+    lastTick = performance.now();
+    frame({ reset: true });
+  } else if (data.type === "fixed-density" && fixedCircle && Number.isFinite(data.value)) {
+    const requestedDensity = Math.max(0.1, Math.min(5, data.value));
+    const minimumDensity = Math.ceil(100 * active / area) / 100;
+    fixedDensity = Math.max(requestedDensity, minimumDensity);
+    pool = (totalRho() - active) / area;
+    if (pool >= 0 && fault.startsWith("The cytosolic pool")) fault = "";
+    frame({ density: fixedDensity, densityId: data.id,
+      pulseNotice: fixedDensity > requestedDensity ? "Total GTPase cannot be lower than the current active amount." : "" });
+  } else if (data.type === "mode" && fixedCircle !== (data.value === "fixed")) {
+    if (fault) running = true;
+    fixedCircle = data.value === "fixed";
+    reset();
+    lastTick = performance.now();
+    frame({ reset: true });
+  } else if (data.type === "noise") {
+    if (noise.enabled !== data.enabled) nextNoiseTime = time + NOISE_INTERVAL;
+    noise.enabled = data.enabled === true;
+    noise.strength = Math.max(0.01, Math.min(0.6, data.strength));
+    if ([6, 12, 24].includes(data.scale)) noise.scale = data.scale;
+  } else if (data.type === "toggle") {
+    if (!fault) running = !running;
+    lastTick = performance.now();
+    requestedTime = 0;
+    frame();
+  } else if (data.type === "reset") {
+    reset();
+    running = true;
+    lastTick = performance.now();
+    frame({ reset: true });
+  } else if (data.type === "speed") {
+    speed = data.value;
+  }
+};
+
+reset();
+lastTick = performance.now();
+frame({ reset: true });
+setTimeout(tick, 8);
+</script>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const canvas = byId("domain");
+const context = canvas.getContext("2d");
+const texture = document.createElement("canvas");
+const textureContext = texture.getContext("2d");
+const notice = byId("notice");
+const timeLabel = byId("time");
+const areaLabel = byId("area");
+const poolLabel = byId("pool");
+const toggle = byId("toggle");
+const reset = byId("reset");
+const trail = [];
+const boundaryHistory = [];
+const HISTORY_WINDOW = 20;
+const HISTORY_ROWS = 160;
+const heatmaps = [
+  { context: byId("boundary-rho").getContext("2d"), key: "concentration",
+    colors: [[29, 82, 105], [80, 170, 152], [244, 230, 142]], min: 0, max: 1.25 },
+  { context: byId("boundary-area").getContext("2d"), key: "areaRate",
+    colors: [[78, 141, 221], [30, 42, 54], [246, 171, 101]], min: -0.5, max: 0.5 },
+];
+let state, pixels, pulseMarker, needsDraw = true;
+let viewOffsetX = 0, viewOffsetY = 0;
+const wrapUnit = value => value - Math.floor(value);
+let lastMarkedTime = -Infinity;
+let errorShown = "";
+let requestNumber = 0;
+const latestRequest = new Map();
+const presets = {
+  straight: { chi: 0.25, contractility: 0.4, diffusion: 0.3, rate: 500, binding: 0.5, total: 6 },
+  turning: { chi: 0.20, contractility: 0.4, diffusion: 0.3, rate: 500, binding: 0.5, total: 6 },
+  stationary: { chi: 0.24, contractility: 0.4, diffusion: 0.43, rate: 100, binding: 0.5, total: 6 },
+};
+
+function showError(message) {
+  notice.textContent = message;
+  toggle.disabled = true;
+  reset.disabled = true;
+}
+
+function drawKymographs() {
+  const newest = boundaryHistory.at(-1);
+  if (!newest) return;
+  const width = newest.concentration.length;
+  for (const { context, key, colors, min, max } of heatmaps) {
+    if (context.canvas.width !== width || context.canvas.height !== HISTORY_ROWS) {
+      context.canvas.width = width;
+      context.canvas.height = HISTORY_ROWS;
+    }
+    const pixels = context.createImageData(width, HISTORY_ROWS);
+    let sample = 0;
+    for (let row = 0; row < HISTORY_ROWS; row++) {
+      const time = newest.time - HISTORY_WINDOW * (1 - (row + 0.5) / HISTORY_ROWS);
+      if (time < boundaryHistory[0].time - 0.075) continue;
+      while (sample + 1 < boundaryHistory.length &&
+        time >= (boundaryHistory[sample].time + boundaryHistory[sample + 1].time) / 2) {
+        sample++;
+      }
+      const values = boundaryHistory[sample][key];
+      for (let bin = 0; bin < width; bin++) {
+        if (!Number.isFinite(values[bin])) continue;
+        const scale = 2 * Math.max(0, Math.min(1, (values[bin] - min) / (max - min)));
+        const band = Math.min(1, Math.floor(scale));
+        const blend = scale - band;
+        const offset = (row * width + bin) * 4;
+        for (let channel = 0; channel < 3; channel++) {
+          pixels.data[offset + channel] = (1 - blend) * colors[band][channel] + blend * colors[band + 1][channel];
+        }
+        pixels.data[offset + 3] = 255;
+      }
+    }
+    context.putImageData(pixels, 0, 0);
+  }
+}
+
+function paint() {
+  if (!needsDraw) return;
+  needsDraw = false;
+  const { width, height } = canvas;
+  context.fillStyle = "#0a121c";
+  context.fillRect(0, 0, width, height);
+  context.lineWidth = window.devicePixelRatio || 1;
+  context.strokeStyle = "#263747";
+  context.beginPath();
+  for (let i = 1; i < 5; i++) {
+    const x = width * i / 5, y = height * i / 5;
+    context.moveTo(x, 0); context.lineTo(x, height);
+    context.moveTo(0, y); context.lineTo(width, y);
+  }
+  context.stroke();
+  if (!state) return;
+
+  const follow = byId("follow-cell").checked;
+  const centerX = state.x / state.side, centerY = state.y / state.side;
+  viewOffsetX = follow ? 0.5 - centerX : 0;
+  viewOffsetY = follow ? 0.5 - centerY : 0;
+  if (byId("trail").checked && trail.length > 1) {
+    context.strokeStyle = "#67849f";
+    context.lineWidth = 1.5 * (window.devicePixelRatio || 1);
+    context.beginPath();
+    for (let i = 1; i < trail.length; i++) {
+      const before = trail[i - 1], after = trail[i];
+      const a = { x: wrapUnit(before.x + viewOffsetX), y: wrapUnit(before.y + viewOffsetY) };
+      const b = { x: wrapUnit(after.x + viewOffsetX), y: wrapUnit(after.y + viewOffsetY) };
+      const rawX = b.x - a.x, rawY = b.y - a.y;
+      const wrapX = Math.round(rawX), wrapY = Math.round(rawY);
+      context.moveTo(a.x * width, a.y * height);
+      context.lineTo((b.x - wrapX) * width, (b.y - wrapY) * height);
+      if (wrapX || wrapY) {
+        // Draw the remaining segment at the opposite edge of the periodic box.
+        context.moveTo((a.x + wrapX) * width, (a.y + wrapY) * height);
+        context.lineTo(b.x * width, b.y * height);
+        if (wrapX && wrapY) {
+          context.moveTo((a.x + wrapX) * width, a.y * height);
+          context.lineTo(b.x * width, (b.y - wrapY) * height);
+          context.moveTo(a.x * width, (a.y + wrapY) * height);
+          context.lineTo((b.x - wrapX) * width, b.y * height);
+        }
+      }
+    }
+    context.stroke();
+  }
+
+  if (!pixels || texture.width !== state.n) {
+    texture.width = texture.height = state.n;
+    pixels = textureContext.createImageData(state.n, state.n);
+  }
+  for (let i = 0; i < state.phase.length; i++) {
+    const p = state.phase[i] / 255;
+    const r = state.polarity[i] / 255;
+    const band = Math.max(0, 1 - 5 * Math.abs(p - 0.5));
+    const low = Math.min(1, 2 * r), high = Math.max(0, 2 * r - 1);
+    const j = i * 4;
+    pixels.data[j] = 29 + 51 * low + 164 * high + 47 * band;
+    pixels.data[j + 1] = 82 + 88 * low + 60 * high + 44 * band;
+    pixels.data[j + 2] = 105 + 47 * low - 10 * high + 38 * band;
+    pixels.data[j + 3] = 255 * Math.min(1, Math.max(0, (p - 0.28) * 3.5));
+  }
+  textureContext.putImageData(pixels, 0, 0);
+  context.imageSmoothingEnabled = true;
+  const left = viewOffsetX > 0 ? viewOffsetX - 1 : viewOffsetX;
+  const top = viewOffsetY > 0 ? viewOffsetY - 1 : viewOffsetY;
+  for (let x = left; x < 1; x += 1) {
+    for (let y = top; y < 1; y += 1) {
+      context.drawImage(texture, x * width, y * height, width, height);
+    }
+  }
+
+  const radius = 2.6 * (window.devicePixelRatio || 1);
+  context.fillStyle = "#f5fcff";
+  context.beginPath();
+  context.arc((centerX + viewOffsetX) * width, (centerY + viewOffsetY) * height, radius, 0, 2 * Math.PI);
+  context.fill();
+
+  if (pulseMarker) {
+    const progress = (performance.now() - pulseMarker.start) / 850;
+    if (progress < 1) {
+      const x = wrapUnit(pulseMarker.x / state.side + viewOffsetX);
+      const y = wrapUnit(pulseMarker.y / state.side + viewOffsetY);
+      context.strokeStyle = `rgba(255, 223, 139, ${1 - progress})`;
+      context.lineWidth = 1.8 * (window.devicePixelRatio || 1);
+      const ring = width * (0.018 + 0.04 * progress);
+      for (const offsetX of [-1, 0, 1]) {
+        for (const offsetY of [-1, 0, 1]) {
+          const screenX = (x + offsetX) * width, screenY = (y + offsetY) * height;
+          if (screenX < -ring || screenX > width + ring || screenY < -ring || screenY > height + ring) continue;
+          context.beginPath();
+          context.arc(screenX, screenY, ring, 0, 2 * Math.PI);
+          context.stroke();
+        }
+      }
+      needsDraw = true;
+    } else {
+      pulseMarker = null;
+    }
+  }
+}
+
+function renderLoop() {
+  paint();
+  requestAnimationFrame(renderLoop);
+}
+requestAnimationFrame(renderLoop);
+
+new ResizeObserver(entries => {
+  const { width, height } = entries[0].contentRect;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  needsDraw = true;
+}).observe(canvas);
+
+try {
+  const workerURL = URL.createObjectURL(new Blob([byId("solver").textContent], { type: "text/javascript" }));
+  const worker = new Worker(workerURL);
+  worker.onerror = event => {
+    URL.revokeObjectURL(workerURL);
+    showError(event.message || "The browser could not start the simulation worker.");
+  };
+  const controls = new Map();
+  function setControl(input, value) {
+    input.value = value;
+    input.labels[0].querySelector("output").textContent = Number(input.value).toFixed(input.id === "rate" ? 0 : 2);
+  }
+  function sendParameter(input) {
+    const id = ++requestNumber;
+    latestRequest.set(input.id, id);
+    setControl(input, input.value);
+    worker.postMessage({ type: "parameter", key: input.id, value: Number(input.value), id });
+  }
+
+  for (const input of document.querySelectorAll("[data-model]")) {
+    controls.set(input.id, input);
+    input.addEventListener("input", () => sendParameter(input));
+  }
+  for (const button of document.querySelectorAll("[data-preset]")) {
+    button.addEventListener("click", () => {
+      const id = ++requestNumber;
+      const values = presets[button.dataset.preset];
+      for (const [key, value] of Object.entries(values)) {
+        latestRequest.set(key, id);
+        setControl(controls.get(key), value);
+      }
+      worker.postMessage({ type: "preset", values, id });
+    });
+  }
+  const pulseStrength = byId("pulse-strength");
+  const stimulusSize = byId("stimulus-size");
+  const mode = byId("cell-mode");
+  const fixedAreaInput = byId("fixed-area");
+  const fixedDensityInput = byId("fixed-density");
+  const fixedTotalLabel = byId("fixed-total");
+  let densityRequest = 0;
+  let heldPointer = null;
+  function stopStimulus() {
+    if (heldPointer === null) return;
+    const pointer = heldPointer;
+    heldPointer = null;
+    worker.postMessage({ type: "stimulus-stop" });
+    if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer);
+  }
+  mode.addEventListener("change", () => {
+    stopStimulus();
+    const fixed = mode.value === "fixed";
+    byId("mechanics").disabled = fixed;
+    byId("migration-presets").disabled = fixed;
+    byId("moving-total").hidden = fixed;
+    byId("fixed-inventory").hidden = !fixed;
+    byId("stimulus-help").textContent = fixed
+      ? "Click for a pulse or hold to keep stimulating the same spot."
+      : "Click the cell to add active Rho at that spot.";
+    worker.postMessage({ type: "mode", value: mode.value });
+  });
+  fixedAreaInput.addEventListener("input", () => setControl(fixedAreaInput, fixedAreaInput.value));
+  fixedAreaInput.addEventListener("change", () => {
+    stopStimulus();
+    worker.postMessage({ type: "fixed-area", value: Number(fixedAreaInput.value) });
+  });
+  fixedDensityInput.addEventListener("input", () => {
+    setControl(fixedDensityInput, fixedDensityInput.value);
+    worker.postMessage({ type: "fixed-density", value: Number(fixedDensityInput.value), id: ++densityRequest });
+  });
+  const noiseEnabled = byId("noise-enabled");
+  const noiseStrength = byId("noise-strength");
+  const noiseScale = byId("noise-scale");
+  function sendNoise() {
+    setControl(noiseStrength, noiseStrength.value);
+    worker.postMessage({
+      type: "noise", enabled: noiseEnabled.checked,
+      strength: Number(noiseStrength.value), scale: Number(noiseScale.value),
+    });
+  }
+  noiseEnabled.addEventListener("change", sendNoise);
+  noiseStrength.addEventListener("input", sendNoise);
+  noiseScale.addEventListener("change", sendNoise);
+  sendNoise();
+  pulseStrength.addEventListener("input", () => setControl(pulseStrength, pulseStrength.value));
+  byId("pulse-flank").addEventListener("click", () => {
+    worker.postMessage({ type: "pulse", strength: Number(pulseStrength.value), width: Number(stimulusSize.value) });
+  });
+  function sendCanvasStimulus(event, type) {
+    const bounds = canvas.getBoundingClientRect();
+    worker.postMessage({
+      type, strength: Number(pulseStrength.value), width: Number(stimulusSize.value),
+      x: wrapUnit((event.clientX - bounds.left) / bounds.width - viewOffsetX) * state.side,
+      y: wrapUnit((event.clientY - bounds.top) / bounds.height - viewOffsetY) * state.side,
+    });
+  }
+  canvas.addEventListener("click", event => {
+    if (state && mode.value === "moving") sendCanvasStimulus(event, "pulse");
+  });
+  canvas.addEventListener("pointerdown", event => {
+    if (!state || mode.value !== "fixed" || heldPointer !== null || event.button !== 0) return;
+    heldPointer = event.pointerId;
+    canvas.setPointerCapture(heldPointer);
+    sendCanvasStimulus(event, "stimulus-start");
+  });
+  for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    canvas.addEventListener(eventName, event => {
+      if (event.pointerId === heldPointer) stopStimulus();
+    });
+  }
+  window.addEventListener("blur", stopStimulus);
+  toggle.addEventListener("click", () => worker.postMessage({ type: "toggle" }));
+  reset.addEventListener("click", () => {
+    stopStimulus();
+    worker.postMessage({ type: "reset" });
+  });
+  byId("pace").addEventListener("change", event => worker.postMessage({ type: "speed", value: Number(event.target.value) }));
+  byId("trail").addEventListener("change", () => { needsDraw = true; });
+  byId("follow-cell").addEventListener("change", () => { needsDraw = true; });
+
+  worker.onmessage = ({ data }) => {
+    if (!state) URL.revokeObjectURL(workerURL);
+    state = data;
+    if (data.reset) {
+      trail.length = 0;
+      boundaryHistory.length = 0;
+      for (const { context } of heatmaps) context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+      lastMarkedTime = -Infinity;
+      errorShown = "";
+      pulseMarker = null;
+    }
+    if (data.boundary) {
+      boundaryHistory.push(data.boundary);
+      while (boundaryHistory.length > 1 && boundaryHistory[1].time < data.boundary.time - HISTORY_WINDOW) {
+        boundaryHistory.shift();
+      }
+      drawKymographs();
+    }
+    if (data.time - lastMarkedTime >= 0.065) {
+      trail.push({ x: data.x / data.side, y: data.y / data.side });
+      if (trail.length > 360) trail.shift();
+      lastMarkedTime = data.time;
+    }
+    for (const [key, value] of Object.entries(data.values || {})) {
+      if (latestRequest.get(key) !== data.id) continue;
+      setControl(controls.get(key), value);
+      errorShown = data.clamped ? "Total GTPase cannot be lower than the current active amount." : "";
+    }
+    if (data.pulse) pulseMarker = { ...data.pulse, start: performance.now() };
+    if (data.densityId === densityRequest) setControl(fixedDensityInput, data.density);
+    if (data.pulseNotice !== undefined && (data.densityId === undefined || data.densityId === densityRequest)) {
+      errorShown = data.pulseNotice;
+    }
+    const status = data.fault || errorShown;
+    if (notice.textContent !== status) notice.textContent = status;
+    toggle.textContent = data.running ? "Pause" : "Resume";
+    toggle.disabled = Boolean(data.fault);
+    timeLabel.textContent = data.time.toFixed(2);
+    areaLabel.textContent = data.area.toFixed(2);
+    poolLabel.textContent = data.pool.toFixed(2);
+    if (mode.value === "fixed") fixedTotalLabel.textContent = data.total.toFixed(2);
+    needsDraw = true;
+  };
+} catch (error) {
+  showError(error.message);
+}
+</script>
+</body>
+</html>
