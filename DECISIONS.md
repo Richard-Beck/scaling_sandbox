@@ -6,6 +6,10 @@ Figures 2–4 share the crawler with tension χ = 0.36, threshold ρ* = 0.38, re
 
 Use the 21 noiseless baseline checks across three starting orientations. All retained one pole for 300 units after settlement. Heading still drifts toward a lattice diagonal, so retain the orientation checks. Earlier χ = 0.30 runs remain sensitivity work.
 
+## SUM-159 tracking evidence, 24 December 2026
+
+The [identity benchmark](reviews/benchmark/README.md) favors the joint family under the primary mask criterion. Four settings tie and the ranking changes under stricter matching. This comparison provides no basis to single out a unique setting or treat inferred divisions as validated lineage data. No production objective changed.
+
 ## Next questions
 
 1. Locate the transition between stationary and polarized solutions. At C = 7, pole loss complicates interpretation of the noise response. Report occupancy alongside conditional heading correlation.

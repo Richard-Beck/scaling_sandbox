@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-24 — SUM-159 tracking benchmark
+
+[Compared 52 saved fits](reviews/benchmark/README.md) on 70 high-confidence transitions. Four joint fits tied at 188/251 exact source assignments. Dense R4 scored 178, cell-cycle KL led the 24 graph fits at 160, and penalized cell-cycle LNS scored 154. The ranking changed with stricter contour criteria. Division identities remain uncertain. No new fit was run.
+
 ## 2026-12-24 — SUM-159 review collection
 
 The [coverage index](reviews/README.md) links 128 of 128 cases, including the unchanged 12-case pilot. Each additional batch has a fresh GPT-6.3 Astra reviewer. We checked the source images, case IDs, outlines and confidence labels against checkpoint 01 and the review records. The tracking campaign was not rerun. These visual judgments await independent confirmation.

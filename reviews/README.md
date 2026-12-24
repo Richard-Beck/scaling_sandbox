@@ -2,6 +2,8 @@
 
 **128 of 128 cases published** · 512 microscopy panels · 2,037 outlines
 
+[Compare 52 saved tracking fits against the high-confidence cases](benchmark/README.md).
+
 Each PDF shows one case per page. The identifiers below follow page order. The header grades the focal identity across the middle two frames. Each object label grades that outline. IDs apply within a scene. A cell that leaves the view has an unknown fate.
 
 | Report | Cases | Original case IDs |
