@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-24 — SUM-159 review collection
+
+The [coverage index](reviews/README.md) links 23 of 128 cases, including the unchanged 12-case pilot. Each additional batch has a fresh GPT-6.3 Astra reviewer. We checked the source images, case IDs, outlines and confidence labels against checkpoint 01 and the review records. The tracking campaign was not rerun. These visual judgments await independent confirmation.
+
 ## 2026-12-24 — SUM-159 boundary review
 
 A fresh GPT-6.3 Astra reviewer redrew the cell boundaries in [the same 12 cases](reviews/sum159-tracking-pilot.pdf). The 48 panels show 135 outlines across 46 distinct frames. C017 and C038 retain low identity confidence. The header grades the focal identity across the transition. Each object label grades its outline in that frame. U001 and U002 share the same IDs. In U002, the round object disappears from local view and its fate remains unresolved. The contours are provisional pending independent review.

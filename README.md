@@ -6,7 +6,7 @@ Does enlargement after whole-genome doubling change how long a cell keeps moving
 
 This README on the `streamlined` branch is the project landing page. See the [work log](WORKLOG.md) for recent progress and [working instructions](AGENTS.md) for contributing to this branch.
 
-For Figure 5, we are evaluating SUM-159 tracking quality before comparing migration across groups. The [12-case visual review](reviews/sum159-tracking-pilot.pdf) includes selected microscopy crops and annotations. Full experimental images and tracks remain in managed research storage. The [synthetic example](examples/synthetic_track.py) lets you test trajectory measurements offline.
+For Figure 5, we are evaluating SUM-159 tracking quality before comparing migration across groups. The [review index](reviews/README.md) lists the original case IDs and links to the [12-case pilot](reviews/sum159-tracking-pilot.pdf) and the subsequent annotated image sequences. Full experimental images and tracks remain in managed research storage. The [synthetic example](examples/synthetic_track.py) lets you test trajectory measurements offline.
 
 Start with the [five-figure results outline](RESULTS_OUTLINE.md). The [data guide](DATA_MANIFEST.md) explains what can be inferred from each dataset. The [decision record](DECISIONS.md) lists unresolved questions and archived work.
 
