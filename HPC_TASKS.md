@@ -40,6 +40,6 @@ Follow the approved revised pilot's approach and appearance. The objective is to
 
 Publish one compact PDF per completed batch in `reviews/` on `streamlined`, incrementally rather than waiting for the whole set. Preserve the existing pilot PDF. Richard's request to roll out the approved deliverable extends the publication authorization for these review PDFs and their microscopy crops and annotations to the full review set. Keep a concise coverage index outside the PDFs, including the pilot, case IDs and links to completed batch reports, so Richard can inspect them as they arrive and verify all 128 cases are accounted for. Do not rerun the full tracking campaign. Use the current HPC allocation and coordinate resources; report blockers and publish verified results with the AgentHub `[HPC result]` convention and a short work-log update.
 
-### Progress — 24 December 2026
+### Result — 24 December 2026
 
-[Published 116 of 128 cases](reviews/README.md) across the approved pilot and 9 additional batches. 12 cases remain.
+[Published 128 of 128 cases](reviews/README.md) across the approved pilot and 10 additional batches. Every original case ID appears once in the index.
