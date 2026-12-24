@@ -1,6 +1,6 @@
 # SUM-159 tracking review
 
-**93 of 128 cases published** · 372 microscopy panels · 1,458 outlines
+**104 of 128 cases published** · 416 microscopy panels · 1,618 outlines
 
 Each PDF shows one case per page. The identifiers below follow page order. The header grades the focal identity across the middle two frames. Each object label grades that outline. IDs apply within a scene. A cell that leaves the view has an unknown fate.
 
@@ -15,7 +15,7 @@ Each PDF shows one case per page. The identifiers below follow page order. The h
 | [Batch 06](sum159-tracking-b06.pdf) | 12 | C007, C020, C027, C035, C046, C055, C067, C068, C080, C105, C107, C119 |
 | [Batch 07](sum159-tracking-b07.pdf) | 11 | C009, C019, C037, C059, C060, C071, C072, C076, C084, C096, C109 |
 | [Batch 08](sum159-tracking-b08.pdf) | 11 | C010, C023, C025, C034, C053, C063, C073, C099, C104, C116, C122 |
-| Batch 09 (pending) | 11 | C012, C014, C052, C070, C091, C102, C103, C111, C114, C124, C125 |
+| [Batch 09](sum159-tracking-b09.pdf) | 11 | C012, C014, C052, C070, C091, C102, C103, C111, C114, C124, C125 |
 | [Batch 10](sum159-tracking-b10.pdf) | 11 | C024, C036, C041, C044, C056, C079, C087, C092, C094, C110, C121 |
 
 The checkpoint contains 90 challenging transitions, 36 randomly selected source masks and two questions about the same scene. U001 and U002 share the same object IDs. The outlines and identities are provisional visual judgments.
