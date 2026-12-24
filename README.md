@@ -1,6 +1,12 @@
 # Cell size and migration persistence
 
-Does enlargement after whole-genome doubling change how long a cell keeps moving in one direction? This project connects published migration measurements to polarity models and a planned single-cell experiment.
+Does enlargement after whole-genome doubling change how long a cell keeps moving in one direction? This project connects published migration measurements to polarity models and single-cell experiments.
+
+## Current work
+
+This README on the `streamlined` branch is the project landing page. See the [work log](WORKLOG.md) for recent progress and [working instructions](AGENTS.md) for contributing to this branch.
+
+For Figure 5, we are evaluating SUM-159 tracking quality before comparing migration across groups. The experimental images and tracks remain in managed research storage. The [synthetic example](examples/synthetic_track.py) lets you test trajectory measurements offline.
 
 Start with the [five-figure results outline](RESULTS_OUTLINE.md). The [data guide](DATA_MANIFEST.md) explains what can be inferred from each dataset. The [decision record](DECISIONS.md) lists unresolved questions and archived work.
 
