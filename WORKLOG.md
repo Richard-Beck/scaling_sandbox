@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-24 — Mac setup
+
+Aligned the Mac checkout with the AgentHub workflow and clarified the Mac’s role in modelling and preparing Figures 1–4 in the [README](README.md#work-on-mac-and-red).
+
 ## 2026-12-24 — SUM-159 experimental migration analysis
 
 *Reporting period from 23 December 09:01 to 24 December 09:01 ET.*

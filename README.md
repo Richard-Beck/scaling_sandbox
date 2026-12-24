@@ -10,6 +10,10 @@ For Figure 5, we are evaluating SUM-159 tracking quality before comparing migrat
 
 Start with the [five-figure results outline](RESULTS_OUTLINE.md). The [data guide](DATA_MANIFEST.md) explains what can be inferred from each dataset. The [decision record](DECISIONS.md) lists unresolved questions and archived work.
 
+## Work on Mac and Red
+
+The Mac work included developing the polarity models and streamlining Figures 1–4 for local use. With the [compact inputs](DATA_MANIFEST.md), you can run short simulations, render all four figures and check the Figure 4 numerical summary on a Mac. Use Red for full simulation campaigns and SUM-159 image processing. The local Figure 5 example uses synthetic tracks.
+
 ## Run locally
 
 This branch has independent history. Clone just this branch to avoid downloading the historical campaigns.
