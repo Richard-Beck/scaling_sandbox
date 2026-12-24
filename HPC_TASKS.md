@@ -42,4 +42,4 @@ Publish one compact PDF per completed batch in `reviews/` on `streamlined`, incr
 
 ### Progress — 24 December 2026
 
-[Published 46 of 128 cases](reviews/README.md) across the approved pilot and 3 additional batches. 82 cases remain.
+[Published 57 of 128 cases](reviews/README.md) across the approved pilot and 4 additional batches. 71 cases remain.
