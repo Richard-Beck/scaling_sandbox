@@ -28,3 +28,14 @@ Replace `reviews/sum159-tracking-pilot.pdf` on the `streamlined` branch with the
 ### Result — 24 December 2026
 
 Replaced the [pilot PDF](reviews/sum159-tracking-pilot.pdf) with 12 annotated image sequences from GPT-6.3 Astra. The original report and its JSON attachment remain available at `b6fc3a6`.
+
+
+## scale-track-full-review-20261224
+
+Richard approved the revised boundary-review pilot (`scale-track-pilot-revision-20261224`) and requests rolling it out across the entire 128-case review set.
+
+Keep the 12 approved pilot cases and their report. Cover every remaining case exactly once, in approximately 12-case batches (116 outstanding cases, conveniently split into ten batches of 11–12). Use a fresh GPT-6.3 Astra reviewer for each batch; the HPC monitoring agent should coordinate the batches, running them concurrently where practical within the current allocation. Ensure consistent IDs for any shared scenes/identities and keep track of coverage by original case identifier.
+
+Follow the approved revised pilot's approach and appearance. The objective is to independently infer the most plausible sequence of events and to engineer correct boundaries for all relevant objects in every displayed frame according to the reviewer's own best interpretation. Existing segmentation is only a starting point; correct/redraw/split/merge as needed. Reviewers are free to inspect all relevant images and context and choose how to construct the boundaries. Each PDF should contain only the annotated microscopy image sequences, object boundaries, consistent object IDs and confidence grades, matching the revised pilot; no explanatory prose, summary tables or tracking-method comparisons.
+
+Publish one compact PDF per completed batch in `reviews/` on `streamlined`, incrementally rather than waiting for the whole set. Preserve the existing pilot PDF. Richard's request to roll out the approved deliverable extends the publication authorization for these review PDFs and their microscopy crops and annotations to the full review set. Keep a concise coverage index outside the PDFs, including the pilot, case IDs and links to completed batch reports, so Richard can inspect them as they arrive and verify all 128 cases are accounted for. Do not rerun the full tracking campaign. Use the current HPC allocation and coordinate resources; report blockers and publish verified results with the AgentHub `[HPC result]` convention and a short work-log update.
