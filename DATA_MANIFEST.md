@@ -11,7 +11,7 @@ The [machine-readable manifest](data/manifest.tsv) records byte counts and SHA-2
 | `data/*-cues.json.gz` | 96 disk records and 106 crawler records. Includes trial outcomes, doses and selected crawler snapshots. A missing threshold can indicate loss of polarity or failure to reverse. Check eligibility and final pole status. |
 | `data/{ring,disk,crawler}.json.gz` | 96 ring, 96 disk and 124 crawler runs. All retain times, headings in radians and contrasts. Crawler samples include centroid x and y, area, components and major patch counts. Profiles or frames are retained for example replicates. Model time and distance are dimensionless. |
 | `data/sensitivity/` | Condition means for the separate 60-unit fixed-tension screen and 300-unit fixed versus scaled tension study. The latter summarizes 3,400 trajectories. Columns ending in _n and _sd give counts and standard deviations. These are separate from the common crawler ensemble. |
-| `figure-5/results.csv` | Header only. The synthetic example generates a trajectory in memory. The [visual review pilot](reviews/sum159-tracking-pilot.pdf) contains selected SUM-159 IncuCyte microscopy crops and an embedded annotations.json file from tracking checkpoint 01. Full images and experimental tracks stay in managed storage. |
+| `figure-5/results.csv` | Header only. The synthetic example generates a trajectory in memory. The [visual review pilot](reviews/sum159-tracking-pilot.pdf) contains selected SUM-159 IncuCyte microscopy crops from tracking checkpoint 01 with reviewer-drawn contours, object IDs and confidence grades. Full images and experimental tracks stay in managed storage. |
 
 ## Read an ensemble
 

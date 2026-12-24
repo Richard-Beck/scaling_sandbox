@@ -12,7 +12,7 @@ Richard explicitly authorizes publication of this pilot PDF, including its SUM-1
 
 ### Result — 24 December 2026
 
-Completed [the 12-case pilot](reviews/sum159-tracking-pilot.pdf) on revision `45c30b2`. The fresh GPT-6.3 Astra reviewer spent about six minutes on selection, image inspection and annotation. See pages 14–17 for the disputed identity, tracker comparison, sampling and reuse instructions. Download the PDF to access the attached `annotations.json`.
+Completed [the original 12-case pilot](https://github.com/Richard-Beck/scaling_sandbox/blob/b6fc3a677d14114aaef8b6f2308354840760ff26/reviews/sum159-tracking-pilot.pdf) on revision `45c30b2`. The fresh GPT-6.3 Astra reviewer spent about six minutes on selection, image inspection and annotation. See pages 14–17 for the disputed identity, tracker comparison, sampling and reuse instructions. Download the PDF to access the attached `annotations.json`.
 
 
 ## scale-track-pilot-revision-20261224
@@ -24,3 +24,7 @@ For every displayed frame, annotate the boundaries of all relevant objects. The 
 The revised PDF should be strictly image-first: microscopy crops with the reviewer-corrected object boundaries, consistent object IDs across frames according to the reviewer's inferred identities, and confidence grades. Strip all other report content, including explanatory prose, summaries, methodology, comparison tables and tracker-performance discussion. The annotated image sequences should speak for themselves.
 
 Replace `reviews/sum159-tracking-pilot.pdf` on the `streamlined` branch with the revised report (the original remains available in Git history). Richard's explicit authorization to publish the microscopy crops, annotations and unpublished pilot findings remains in effect. Return using the AgentHub `[HPC result]` convention and update the work log.
+
+### Result — 24 December 2026
+
+Replaced the [pilot PDF](reviews/sum159-tracking-pilot.pdf) with 12 annotated image sequences from GPT-6.3 Astra. The original report and its JSON attachment remain available at `b6fc3a6`.
