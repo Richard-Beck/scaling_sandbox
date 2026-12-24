@@ -2,7 +2,7 @@
 
 ## 2026-12-24 — SUM-159 review collection
 
-The [coverage index](reviews/README.md) links 35 of 128 cases, including the unchanged 12-case pilot. Each additional batch has a fresh GPT-6.3 Astra reviewer. We checked the source images, case IDs, outlines and confidence labels against checkpoint 01 and the review records. The tracking campaign was not rerun. These visual judgments await independent confirmation.
+The [coverage index](reviews/README.md) links 46 of 128 cases, including the unchanged 12-case pilot. Each additional batch has a fresh GPT-6.3 Astra reviewer. We checked the source images, case IDs, outlines and confidence labels against checkpoint 01 and the review records. The tracking campaign was not rerun. These visual judgments await independent confirmation.
 
 ## 2026-12-24 — SUM-159 boundary review
 
