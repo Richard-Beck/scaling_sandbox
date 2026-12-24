@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-24 — SUM-159 tracking checkpoint and merger penalty
+
+Compared three graph searches across 18 development fields using four objectives that shared the same image and movement costs. The alternatives added per-frame area conservation, per-segment area conservation or a cell-cycle prior. Running each combination with mergers allowed and forbidden gave 24 tracking variants per field. We preserved these fits and the R4 reference before manual review.
+
+In a follow-up test, we charged 10 units per additional parent in the large-neighborhood cell-cycle fit. Inferred mergers fell in all 18 fields, from 16,967 to 2,155 overall. One-to-one jumps over 100 pixels rose from 20 to 208. Forbidding mergers produced 2,948 such jumps. The penalty preserved slightly more high-confidence preliminary links but matched fewer of the existing spot checks. These diagnostics leave biological accuracy unresolved.
+
+We set aside 90 challenging transitions, 36 randomly sampled source masks and two questions about a single disputed identity. The reviewer hides predictions until requested. Next, collect independent judgments and compare errors separately for the challenge and random samples before choosing a tracking rule for Figure 5.
+
 ## 2026-12-24 — Mac setup
 
 Aligned the Mac checkout with the AgentHub workflow and clarified the Mac’s role in modelling and preparing Figures 1–4 in the [README](README.md#work-on-mac-and-red).
