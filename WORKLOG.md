@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-24 — Independent SUM-159 tracking pilot
+
+[Review the 12 annotated cases](reviews/sum159-tracking-pilot.pdf) across 11 scenes. A fresh GPT-6.3 Astra reviewer recorded its judgments before comparison with 24 graph fits and R4. The PDF includes the reusable annotations as a JSON attachment. Two edge cases remain uncertain. Have a second reviewer assess the difficult links before choosing a tracker for Figure 5.
+
 ## 2026-12-24 — SUM-159 tracking checkpoint and merger penalty
 
 Compared three graph searches across 18 development fields using four objectives that shared the same image and movement costs. The alternatives added per-frame area conservation, per-segment area conservation or a cell-cycle prior. Running each combination with mergers allowed and forbidden gave 24 tracking variants per field. We preserved these fits and the R4 reference before manual review.
@@ -40,4 +44,4 @@ Agreed to establish the streamlined branch as the project landing page for Agent
 
 ---
 
-*Experimental imagery, derived tracks and interactive reviewers remain in managed research storage.*
+*Full experimental images, derived tracks and interactive reviewers remain in managed research storage.*
