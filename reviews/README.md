@@ -1,6 +1,6 @@
 # SUM-159 tracking review
 
-**69 of 128 cases published** · 276 microscopy panels · 1,045 outlines
+**81 of 128 cases published** · 324 microscopy panels · 1,242 outlines
 
 Each PDF shows one case per page. The identifiers below follow page order. The header grades the focal identity across the middle two frames. Each object label grades that outline. IDs apply within a scene. A cell that leaves the view has an unknown fate.
 
@@ -12,7 +12,7 @@ Each PDF shows one case per page. The identifiers below follow page order. The h
 | Batch 03 (pending) | 12 | C003, C018, C022, C030, C048, C054, C057, C090, C095, C101, C106, C113 |
 | [Batch 04](sum159-tracking-b04.pdf) | 12 | C005, C016, C050, C074, C081, C082, C085, C093, C097, C098, C118, C126 |
 | Batch 05 (pending) | 12 | C006, C021, C028, C033, C040, C043, C045, C049, C058, C065, C108, C123 |
-| Batch 06 (pending) | 12 | C007, C020, C027, C035, C046, C055, C067, C068, C080, C105, C107, C119 |
+| [Batch 06](sum159-tracking-b06.pdf) | 12 | C007, C020, C027, C035, C046, C055, C067, C068, C080, C105, C107, C119 |
 | [Batch 07](sum159-tracking-b07.pdf) | 11 | C009, C019, C037, C059, C060, C071, C072, C076, C084, C096, C109 |
 | [Batch 08](sum159-tracking-b08.pdf) | 11 | C010, C023, C025, C034, C053, C063, C073, C099, C104, C116, C122 |
 | Batch 09 (pending) | 11 | C012, C014, C052, C070, C091, C102, C103, C111, C114, C124, C125 |
