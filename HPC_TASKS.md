@@ -13,3 +13,14 @@ Richard explicitly authorizes publication of this pilot PDF, including its SUM-1
 ### Result — 24 December 2026
 
 Completed [the 12-case pilot](reviews/sum159-tracking-pilot.pdf) on revision `45c30b2`. The fresh GPT-6.3 Astra reviewer spent about six minutes on selection, image inspection and annotation. See pages 14–17 for the disputed identity, tracker comparison, sampling and reuse instructions. Download the PDF to access the attached `annotations.json`.
+
+
+## scale-track-pilot-revision-20261224
+
+Revise the completed `scale-track-pilot-20261224` report using the same 12 examples. Use GPT-6.3 Astra for the visual review.
+
+For every displayed frame, annotate the boundaries of all relevant objects. The reviewer must engineer the boundaries to represent its own best interpretation of the actual objects in the microscopy images. Existing segmentation may be used as a starting point, but it must be corrected, split, merged, redrawn or otherwise changed wherever the reviewer believes it is inaccurate or incomplete. Do not simply select the best available segmentation or copy its outlines. The reviewer is free to inspect any relevant images and context and to decide how best to construct the boundaries.
+
+The revised PDF should be strictly image-first: microscopy crops with the reviewer-corrected object boundaries, consistent object IDs across frames according to the reviewer's inferred identities, and confidence grades. Strip all other report content, including explanatory prose, summaries, methodology, comparison tables and tracker-performance discussion. The annotated image sequences should speak for themselves.
+
+Replace `reviews/sum159-tracking-pilot.pdf` on the `streamlined` branch with the revised report (the original remains available in Git history). Richard's explicit authorization to publish the microscopy crops, annotations and unpublished pilot findings remains in effect. Return using the AgentHub `[HPC result]` convention and update the work log.
