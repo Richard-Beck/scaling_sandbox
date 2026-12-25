@@ -58,3 +58,29 @@ Deliver a concise comparative results report with a clear ranked table, exact co
 ### Result — 24 December 2026
 
 [Benchmark, ranked results and scoring code](reviews/benchmark/README.md) cover all 24 graph fits, the 10-unit penalty, R4 and 26 additional saved histories. Four joint settings tied at 188/251 exact assignments. The report records Richard’s pilot assessment, the restricted sensitivity analysis and the limits of interpreting the challenge sample.
+
+
+## scale-track-refine-20261224
+
+Richard approved this next round on 24 December. Build on the completed 128-case review and the 52-fit benchmark in `reviews/benchmark/`. The older joint tracking approaches are useful performance references, but Richard prefers the cleaner, newer graph formulation and wants to improve it rather than return to a substantially more convoluted method. The older joint leaders scored 188/251, versus 160/251 for the best of the 24 newer graph fits.
+
+### 1. Targeted independent adjudication
+
+Identify a small, prioritized set of reviewed transitions where genuinely distinct tracking approaches agree on the same alternative interpretation and disagree with the manual reviewer. Do not mistake correlated parameter variants or a shared correct/fail flag for independent agreement on an alternative identity or segmentation. Revisit these using fresh GPT-6.3 Astra visual review if available (document actual model), inspecting all relevant original frames and context. First obtain an independent interpretation without anchoring on the old annotation or tracker consensus; then compare interpretations. Determine whether the original annotation is upheld, corrected or remains uncertain, and explain the evidence. Preserve original labels and version any corrections. Where the manual interpretation is upheld, diagnose why the selected development trackers failed; separate mask/candidate generation, objective preference, search/optimization, and genuinely ambiguous evidence where possible.
+
+### 2. Two development targets
+
+- **Newer basic graph formulation:** no cell-cycle prior or area-conservation penalty. Use the saved best original-objective configuration (`kl`, 159/251) as the primary baseline and identify the exact implementation. Investigate conceptually different, simple improvements rather than reintroducing area or cell-cycle penalties in this branch.
+- **Cell-cycle plus merger-penalty formulation:** use the existing ten-unit per additional parent cell-cycle large-neighborhood search history (`merge10_clock_lns`, 154/251) as the corresponding baseline. Diagnose its dominant mistakes, especially those confirmed by adjudication, and seek small, interpretable changes that ameliorate them. Compare to the saved unpenalized cell-cycle graph leader (`clock_kl`, 160/251) as an additional reference.
+
+Do not pursue a separate area-conservation development branch. Keep older joint fits as performance references, not the target architecture. Do not redesign the pipeline into significantly more complicated or convoluted formulations.
+
+### 3. Iterate and evaluate
+
+Use the existing 18 development fields, saved fits, source images and reviewer annotations. Iteratively diagnose, implement and test promising simple modifications, preserving the matching/scoring protocol and exact denominators where comparable. Version adjudicated annotations; report original and corrected-reference scores separately if corrections affect them. Choose a field-level development/held-out split before new tuning where feasible, avoiding leakage from shared fields, and be explicit that the previously reviewed/benchmarked collection is not an independent prospective test. Report challenge and random samples separately, including association versus mask/detection errors and division/merger errors. If improvement cannot be substantiated, report that honestly rather than selecting a favorable score. Do not launch a new plate-wide campaign.
+
+Use the current allocation, project resource policies and Slurm for substantial runs; schedule bounded experiments on the development fields and report meaningful interim checkpoints or blockers. The desired outcome is two demonstrably improved candidate algorithms that retain the conceptual simplicity of their respective baselines, not complexity for its own sake.
+
+### Deliverables
+
+Return reproducible code/configurations for the two best-supported candidate algorithms, a compact comparative benchmark against their original baselines and older references (including the tradeoffs and actual changes), and a concise adjudication report listing the cases reviewed, whether the original reference was upheld/corrected/uncertain, and reasons. Record negative results and remaining limitations, including any absence of independent validation. Update `WORKLOG.md` and return using the AgentHub `[HPC result]` convention on `streamlined`. Keep new restricted raw images and unpublished artifacts in managed research storage unless specifically authorized for publication; report their locations through the approved project workflow.
