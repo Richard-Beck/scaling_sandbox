@@ -10,6 +10,10 @@ Use the 21 noiseless baseline checks across three starting orientations. All ret
 
 The [identity benchmark](reviews/benchmark/README.md) favors the joint family under the primary mask criterion. Four settings tie and the ranking changes under stricter matching. This comparison provides no basis to single out a unique setting or treat inferred divisions as validated lineage data. No production objective changed.
 
+## SUM-159 graph refinement, 24 December 2026
+
+[Prioritize revised KL for further testing](reviews/refine/README.md). It gained five exact assignments on six reserved fields but lost one at stricter overlap. Penalized cycle LNS gained three, with no net gain outside B2_44. Both increased early stops. Keep the production settings and original labels until independent validation addresses fragmentation and division timing.
+
 ## Next questions
 
 1. Locate the transition between stationary and polarized solutions. At C = 7, pole loss complicates interpretation of the noise response. Report occupancy alongside conditional heading correlation.

@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-24 — SUM-159 graph refinement
+
+[Compared two revised graph trackers](reviews/refine/README.md) after six blind re-reads. Kept the original labels. On six reserved fields basic KL rose from 50/77 to 55/77 and penalized cycle LNS from 48/77 to 51/77. The latter gain depends on one field. Both introduce premature stops. Keep revised KL for development pending independent track-end and division checks.
+
 ## 2026-12-24 — SUM-159 tracking benchmark
 
 [Compared 52 saved fits](reviews/benchmark/README.md) on 70 high-confidence transitions. Four joint fits tied at 188/251 exact source assignments. Dense R4 scored 178, cell-cycle KL led the 24 graph fits at 160, and penalized cell-cycle LNS scored 154. The ranking changed with stricter contour criteria. Division identities remain uncertain. No new fit was run.

@@ -84,3 +84,7 @@ Use the current allocation, project resource policies and Slurm for substantial 
 ### Deliverables
 
 Return reproducible code/configurations for the two best-supported candidate algorithms, a compact comparative benchmark against their original baselines and older references (including the tradeoffs and actual changes), and a concise adjudication report listing the cases reviewed, whether the original reference was upheld/corrected/uncertain, and reasons. Record negative results and remaining limitations, including any absence of independent validation. Update `WORKLOG.md` and return using the AgentHub `[HPC result]` convention on `streamlined`. Keep new restricted raw images and unpublished artifacts in managed research storage unless specifically authorized for publication; report their locations through the approved project workflow.
+
+### Result — 24 December 2026
+
+[Graph refinement, adjudication and replication](reviews/refine/README.md). Revised KL recovered 55/77 on six reserved fields, up from 50. Revised penalized cycle LNS recovered 51/77, up from 48. Premature stops increased. The six re-reads did not warrant a label change. Private material remains in the managed SUM-159 IncuCyte reports folder under the task ID.
